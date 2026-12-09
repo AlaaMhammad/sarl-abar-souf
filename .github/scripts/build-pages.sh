@@ -6,7 +6,7 @@ SITE="$PWD/_site"
 rm -rf "$SITE" && mkdir -p "$SITE"
 
 install_deps() {
-  npm install --no-audit --no-fund || { rm -rf node_modules package-lock.json; npm install --no-audit --no-fund; }
+  npm install --no-audit --no-fund \n    || npm install --no-audit --no-fund --legacy-peer-deps \n    || { rm -rf node_modules package-lock.json; npm install --no-audit --no-fund --legacy-peer-deps; }
 }
 
 build_app() {
@@ -20,7 +20,7 @@ build_app() {
   if ! npx vite build --base "$base" --outDir "$tmp" --emptyOutDir; then
     # Lockfiles created on Windows can miss Linux-only optional packages: retry clean.
     rm -rf node_modules package-lock.json
-    npm install --no-audit --no-fund
+    npm install --no-audit --no-fund --legacy-peer-deps
     npx vite build --base "$base" --outDir "$tmp" --emptyOutDir
   fi
   popd >/dev/null
